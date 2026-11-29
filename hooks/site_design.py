@@ -130,7 +130,7 @@ PILLARS = [
 
 # Where the DAO Council logo in the top-left corner leads: the Council's home page,
 # which links the Dashboard and the Codex. "" keeps it on the Codex's own home page.
-# The github.io address forwards to staratlasdaocouncil.com once that is set up.
+# The github.io address forwards to council.staratlas.com once that is set up.
 HOME_URL = "https://star-atlas-dao-council.github.io/"
 
 HERO_ART = "treaty-hero.jpg"
