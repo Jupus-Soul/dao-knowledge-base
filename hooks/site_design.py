@@ -124,9 +124,14 @@ CONTACT_ENDPOINT = "https://api.web3forms.com/submit"
 # A link starting with "http" opens that site; "" marks the pillar as coming soon;
 # "index.md" is this Codex.
 PILLARS = [
-    ("DAO Dashboard", "", "Dashboard"),
+    ("DAO Dashboard", "https://star-atlas-dao-council.github.io/dao-dashboard/", "Dashboard"),
     ("DAO Codex", "index.md", "Codex"),
 ]
+
+# Where the DAO Council logo in the top-left corner leads: the Council's home page,
+# which links the Dashboard and the Codex. "" keeps it on the Codex's own home page.
+# The github.io address forwards to staratlasdaocouncil.com once that is set up.
+HOME_URL = "https://star-atlas-dao-council.github.io/"
 
 HERO_ART = "treaty-hero.jpg"
 HERO_LOGO = "assets/logo-codex.png"      # DAO Codex wordmark shown in the home banner
@@ -408,7 +413,7 @@ def pillars(page):
         if not link:
             parts.append(f'<span class="kb-pillar kb-pillar--soon" title="Coming soon">{inner}<em>Soon</em></span>')
         elif link.startswith("http"):
-            parts.append(f'<a class="kb-pillar" href="{html.escape(link)}">{inner}</a>')
+            parts.append(f'<a class="kb-pillar" href="{html.escape(link)}" target="_self">{inner}</a>')
         else:
             parts.append(f'<a class="kb-pillar kb-pillar--active" href="{art_url_raw("index.html", page)}" aria-current="true">{inner}</a>')
     return '<nav class="kb-pillars" aria-label="Star Atlas DAO Council">' + "".join(parts) + "</nav>\n"
@@ -423,6 +428,13 @@ def on_post_page(output, page, config, **kwargs):
         output,
     )
     output = output.replace('<div class="md-header__title"', pillars(page) + '<div class="md-header__title"', 1)
+    if HOME_URL:
+        output = re.sub(
+            r'(<a href=")[^"]*(" title="[^"]*" class="md-header__button md-logo")',
+            lambda m: m.group(1) + html.escape(HOME_URL) + m.group(2),
+            output,
+            count=1,
+        )
     output = output.replace(
         '<div class="md-copyright">',
         f'<a class="kb-footer-logo" href="{art_url_raw("index.html", page)}"><img src="{art_url_raw(FOOTER_LOGO, page)}" alt="Star Atlas DAO Council"></a>\n'

@@ -67,7 +67,7 @@ Use this for people who should be able to manage the site with you.
 
 ## 3. Using the address staratlasdaocouncil.com (admins)
 
-Until this is done, the site lives at `https://<github-owner>.github.io/dao-knowledge-base/`. These steps point your own address at it. Do them in this order.
+The address belongs to the DAO Council's home page (the `star-atlas-dao-council.github.io` repository in the Star-Atlas-DAO-Council organization), which links the DAO Dashboard and this Codex. Once the address is set up there, GitHub serves the Codex at `staratlasdaocouncil.com/dao-knowledge-base/` and the Dashboard at `staratlasdaocouncil.com/dao-dashboard/` by itself. Do these steps after the Codex has moved to the DAO's GitHub (part 4), in this order.
 
 ### Step 1: Cloudflare
 
@@ -81,18 +81,18 @@ Until this is done, the site lives at `https://<github-owner>.github.io/dao-know
 | A | `@` | `185.199.109.153` |
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
-| CNAME | `www` | `<github-owner>.github.io` |
+| CNAME | `www` | `star-atlas-dao-council.github.io` |
 
-Replace `<github-owner>` with the GitHub account that owns the repository, in lower case. Today that is `jupus-soul`, so the target is `jupus-soul.github.io`.
+The `www` target is `star-atlas-dao-council.github.io`.
 
 ### Step 2: GitHub
 
-1. Open the repository on GitHub, then **Settings**, then **Pages**.
+1. Open the **star-atlas-dao-council.github.io** repository (the home page) on GitHub, then **Settings**, then **Pages**.
 2. Under **Custom domain**, type `staratlasdaocouncil.com` and click **Save**.
 3. Wait until the check turns green. This usually takes a few minutes and can take up to a day.
 4. Tick **Enforce HTTPS** once the box becomes available.
 
-That's all. The site notices its new address by itself the next time anything is saved.
+That's all. Do not enter a custom domain on the Codex or Dashboard repositories: they pick up the address from the home page. The Codex notices its new address by itself the next time anything is saved. For the Dashboard, also add `https://staratlasdaocouncil.com` to the Google sign-in client's *Authorized JavaScript origins* (Dashboard maintainer manual, section 3), or editors cannot sign in on the new address.
 
 ---
 
@@ -114,8 +114,8 @@ Until the custom domain is set up, the site then moves to https://star-atlas-dao
 ### Checklist right after the transfer
 
 1. **Publishing:** in the repository, open **Settings**, then **Pages**. Check that **Source** says **GitHub Actions**. If it does not, select it.
-2. **Custom domain:** on the same page, check that **Custom domain** still says `staratlasdaocouncil.com`. If it is empty, type it in again and save, then tick **Enforce HTTPS**.
-3. **Cloudflare:** change the `www` record's target from `jupus-soul.github.io` to `star-atlas-dao-council.github.io`. The four **A** records stay as they are.
+2. **Custom domain:** on the same page, **Custom domain** must be empty (the address belongs to the home page, part 3). If it says `staratlasdaocouncil.com`, click **Remove**.
+3. **Cloudflare:** if the `www` record still points at `jupus-soul.github.io`, change it to `star-atlas-dao-council.github.io`. The four **A** records stay as they are.
 4. **Visual editor:** an owner of the DAO organization goes to https://app.pagescms.org, signs in with GitHub and installs the Pages CMS GitHub App on the organization, for this repository only (the same one-time setup as in part 2).
 5. **Editors:** check the Collaborators list in Pages CMS and invite again anyone who is missing. People added on GitHub (Option B) need to be added again in the organization.
 6. **Test:** make a small edit in the visual editor, save, and check that it appears on the site after a minute or two. If it does not, open the **Actions** tab on GitHub, click **Publish site**, then **Run workflow**.
