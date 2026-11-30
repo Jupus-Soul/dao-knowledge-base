@@ -16,7 +16,7 @@ The site costs nothing to run. GitHub hosts it for free, and the visual editor (
 Editing happens in a visual editor that looks like a simple word processor. There is no code, and nothing to "merge".
 
 1. Go to **https://app.pagescms.org** and sign in (with GitHub, or with the email address you were invited with).
-2. Open **dao-knowledge-base**.
+2. Open **dao-codex**.
 3. Click **Pages** on the left. You see the same folders as the site's sidebar (Overview, Governance, Archive, ...).
 4. Click a page to open it. Change the text, add headings, lists, links or images with the toolbar.
 5. Click **Save**. The live site updates by itself in one to two minutes.
@@ -41,7 +41,7 @@ Only people you approve can edit. Everyone else can only read the public site. T
 
 ### Option A: invite by email (easiest, no GitHub account needed)
 
-1. Go to **https://app.pagescms.org**, sign in with GitHub and open **dao-knowledge-base**.
+1. Go to **https://app.pagescms.org**, sign in with GitHub and open **dao-codex**.
 2. Open **Collaborators** in the menu on the left.
 3. Type the person's email address and send the invitation. They get an email with a sign-in link.
 4. **To remove someone:** go to the same list and remove them.
@@ -60,14 +60,14 @@ Use this for people who should be able to manage the site with you.
 ### One-time setup of the editor (the repository owner does this once)
 
 1. Go to **https://app.pagescms.org** and sign in with GitHub.
-2. When asked, **install the Pages CMS GitHub App**. Choose **Only select repositories** and pick **dao-knowledge-base**.
-3. Open **dao-knowledge-base** in Pages CMS. You are ready to edit and invite people.
+2. When asked, **install the Pages CMS GitHub App**. Choose **Only select repositories** and pick **dao-codex**.
+3. Open **dao-codex** in Pages CMS. You are ready to edit and invite people.
 
 ---
 
 ## 3. Using the address council.staratlas.com (admins)
 
-ATMTA lets the Council use `council.staratlas.com`. The address belongs to the DAO Council's home page (the `star-atlas-dao-council.github.io` repository in the Star-Atlas-DAO-Council organization), which links the DAO Dashboard and this Codex. Once it is set up there, GitHub serves the Codex at `council.staratlas.com/dao-knowledge-base/` and the Dashboard at `council.staratlas.com/dao-dashboard/` by itself. Do these steps last, after the Codex has moved to the DAO's GitHub (part 4) and the home page is live.
+ATMTA lets the Council use `council.staratlas.com`. The address belongs to the DAO Council's home page (the `star-atlas-dao-council.github.io` repository in the Star-Atlas-DAO-Council organization), which links the DAO Dashboard and this Codex. Once it is set up there, GitHub serves the Codex at `council.staratlas.com/dao-codex/` and the Dashboard at `council.staratlas.com/dao-dashboard/` by itself. Do these steps last, after the Codex has moved to the DAO's GitHub (part 4) and the home page is live.
 
 ### Step 1: GitHub, the organization (verify the address)
 
@@ -112,7 +112,7 @@ The DAO's GitHub organization is **Star-Atlas-DAO-Council** (https://github.com/
 1. On GitHub, open the repository, then **Settings**. Scroll to the bottom, to the **Danger Zone**.
 2. Click **Transfer**, choose **Star-Atlas-DAO-Council** as the new owner, and confirm.
 
-Until the custom domain is set up, the site then moves to https://star-atlas-dao-council.github.io/dao-knowledge-base/ (the old jupus-soul.github.io address stops working).
+Until the custom domain is set up, the site then moves to https://star-atlas-dao-council.github.io/dao-codex/ (the old jupus-soul.github.io address stops working).
 
 ### Checklist right after the transfer
 
