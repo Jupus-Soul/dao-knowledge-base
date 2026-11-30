@@ -530,7 +530,7 @@
 @media screen and (max-width: 59.9em) { .kb-hero__logo img { width: 18rem; } }
 .md-footer-meta__inner { align-items: center; }
 .kb-footer-logo { display: inline-flex; align-items: center; margin: 0.6rem 0.6rem 0.6rem 0.2rem; }
-.kb-footer-logo img { height: 2.6rem; width: auto; opacity: 0.9; }
+.kb-footer-logo img { height: 2.1rem; width: auto; opacity: 0.9; }
 .kb-footer-logo:hover img { opacity: 1; }
 .kb-hero__logo .headerlink { display: none; }
 .md-typeset .kb-hero__logo img, .kb-footer-logo img { border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0; }
@@ -579,14 +579,18 @@ a.kb-pillar--active:hover { color: #06131a; background: #7ff0f1; }
   transition: border-color 0.15s, background-color 0.15s;
 }
 .kb-footer-contact:hover { border-color: var(--kb-accent, #30f3f3); background: rgba(48, 243, 243, 0.1); color: #fff !important; }
-.md-footer-meta .md-copyright { width: auto; margin-right: 0.8rem; text-align: right; }
+/* Footer: everything centred in one column, with even spacing. */
+.md-footer-meta__inner {
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.9rem; padding: 1.6rem 0.8rem 1.8rem; text-align: center;
+}
+.md-footer-meta__inner > * { margin: 0 !important; }
+.kb-footer-logo { margin: 0; }
+.kb-footer-contact { margin: 0; }
+.md-footer-meta .md-copyright { width: auto; margin: 0; padding: 0; text-align: center; font-size: 0.68rem; color: rgba(255, 255, 255, 0.7); }
+.md-footer-meta .md-social { padding: 0; margin: 0; justify-content: center; }
 .md-social__link svg { max-height: 1rem; }
 .md-social__link:hover { color: var(--kb-accent, #30f3f3); }
-@media screen and (max-width: 44.9em) {
-  .md-footer-meta__inner { flex-direction: column; gap: 0.4rem; padding-bottom: 0.6rem; }
-  .kb-footer-contact { margin: 0; }
-  .md-footer-meta .md-copyright { text-align: center; margin: 0; }
-}
 
 .md-typeset form.kb-contact { max-width: 34rem; margin-top: 1.4rem; display: grid; gap: 1rem; }
 .kb-contact__trap { position: absolute; left: -9999px; opacity: 0; }
