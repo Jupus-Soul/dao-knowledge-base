@@ -121,17 +121,18 @@ CONTACT_KEY = "e9ec148f-fcd7-4e71-8e2d-20349adaa7ff"  # paste the Web3Forms acce
 CONTACT_ENDPOINT = "https://api.web3forms.com/submit"
 
 # The two pillars shown in the middle of the top bar: (label, link, short label for phones).
-# A link starting with "http" opens that site; "" marks the pillar as coming soon;
+# A link starting with "http" or "/" opens that site; "" marks the pillar as coming soon;
 # "index.md" is this Codex.
 PILLARS = [
-    ("DAO Dashboard", "https://star-atlas-dao-council.github.io/dao-dashboard/", "Dashboard"),
+    ("DAO Dashboard", "/dao-dashboard/", "Dashboard"),
     ("DAO Codex", "index.md", "Codex"),
 ]
 
 # Where the DAO Council logo in the top-left corner leads: the Council's home page,
 # which links the Dashboard and the Codex. "" keeps it on the Codex's own home page.
-# The github.io address forwards to council.staratlas.com once that is set up.
-HOME_URL = "https://star-atlas-dao-council.github.io/"
+# Paths starting with "/" are on the same host as this Codex, so they keep working
+# on star-atlas-dao-council.github.io and on council.staratlas.com alike.
+HOME_URL = "/"
 
 HERO_ART = "treaty-hero.jpg"
 HERO_LOGO = "assets/logo-codex.png"      # DAO Codex wordmark shown in the home banner
@@ -412,7 +413,7 @@ def pillars(page):
         inner = f'<span class="kb-pillar__full">{html.escape(label)}</span><span class="kb-pillar__short">{html.escape(short)}</span>'
         if not link:
             parts.append(f'<span class="kb-pillar kb-pillar--soon" title="Coming soon">{inner}<em>Soon</em></span>')
-        elif link.startswith("http"):
+        elif link.startswith(("http", "/")):
             parts.append(f'<a class="kb-pillar" href="{html.escape(link)}" target="_self">{inner}</a>')
         else:
             parts.append(f'<a class="kb-pillar kb-pillar--active" href="{art_url_raw("index.html", page)}" aria-current="true">{inner}</a>')
