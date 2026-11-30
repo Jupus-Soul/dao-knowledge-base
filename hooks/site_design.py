@@ -121,12 +121,18 @@ CONTACT_KEY = "e9ec148f-fcd7-4e71-8e2d-20349adaa7ff"  # paste the Web3Forms acce
 CONTACT_ENDPOINT = "https://api.web3forms.com/submit"
 
 # The two pillars shown in the middle of the top bar: (label, link, short label for phones).
-# A link starting with "http" opens that site; "" marks the pillar as coming soon;
+# A link starting with "http" or "/" opens that site; "" marks the pillar as coming soon;
 # "index.md" is this Codex.
 PILLARS = [
-    ("DAO Dashboard", "", "Dashboard"),
+    ("DAO Dashboard", "/dao-dashboard/", "Dashboard"),
     ("DAO Codex", "index.md", "Codex"),
 ]
+
+# Where the DAO Council logo in the top-left corner leads: the Council's home page,
+# which links the Dashboard and the Codex. "" keeps it on the Codex's own home page.
+# Paths starting with "/" are on the same host as this Codex, so they keep working
+# on star-atlas-dao-council.github.io and on council.staratlas.com alike.
+HOME_URL = "/"
 
 HERO_ART = "treaty-hero.jpg"
 HERO_LOGO = "assets/logo-codex.png"      # DAO Codex wordmark shown in the home banner
@@ -407,8 +413,8 @@ def pillars(page):
         inner = f'<span class="kb-pillar__full">{html.escape(label)}</span><span class="kb-pillar__short">{html.escape(short)}</span>'
         if not link:
             parts.append(f'<span class="kb-pillar kb-pillar--soon" title="Coming soon">{inner}<em>Soon</em></span>')
-        elif link.startswith("http"):
-            parts.append(f'<a class="kb-pillar" href="{html.escape(link)}">{inner}</a>')
+        elif link.startswith(("http", "/")):
+            parts.append(f'<a class="kb-pillar" href="{html.escape(link)}" target="_self">{inner}</a>')
         else:
             parts.append(f'<a class="kb-pillar kb-pillar--active" href="{art_url_raw("index.html", page)}" aria-current="true">{inner}</a>')
     return '<nav class="kb-pillars" aria-label="Star Atlas DAO Council">' + "".join(parts) + "</nav>\n"
@@ -423,6 +429,13 @@ def on_post_page(output, page, config, **kwargs):
         output,
     )
     output = output.replace('<div class="md-header__title"', pillars(page) + '<div class="md-header__title"', 1)
+    if HOME_URL:
+        output = re.sub(
+            r'(<a href=")[^"]*(" title="[^"]*" class="md-header__button md-logo")',
+            lambda m: m.group(1) + html.escape(HOME_URL) + m.group(2),
+            output,
+            count=1,
+        )
     output = output.replace(
         '<div class="md-copyright">',
         f'<a class="kb-footer-logo" href="{art_url_raw("index.html", page)}"><img src="{art_url_raw(FOOTER_LOGO, page)}" alt="Star Atlas DAO Council"></a>\n'
