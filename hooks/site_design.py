@@ -135,7 +135,7 @@ PILLARS = [
 HOME_URL = "/"
 
 HERO_ART = "treaty-hero.jpg"
-HERO_LOGO = "assets/logo-codex.png"      # DAO Codex wordmark shown in the home banner
+HERO_LOGO = "assets/logo-codex-title.png"  # "DAO CODEX" wordmark shown in the home banner
 FOOTER_LOGO = "assets/logo-council.png"  # DAO Council wordmark shown in every page footer
 ART_DIR = "assets/art/"
 
