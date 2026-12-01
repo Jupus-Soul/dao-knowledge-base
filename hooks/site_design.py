@@ -422,6 +422,18 @@ def pillars(page):
 
 def on_post_page(output, page, config, **kwargs):
     """Put each section's icon next to its heading in the sidebar, and the Council logo in the footer."""
+    # Sharp tab icons: a vector version for browsers that support it, plus PNGs.
+    icons = "".join(
+        f'<link rel="{rel}"{extra} href="{art_url_raw(path, page)}">'
+        for rel, extra, path in (
+            ("icon", ' type="image/svg+xml"', "assets/favicon.svg"),
+            ("icon", ' type="image/png" sizes="32x32"', "assets/favicon-32.png"),
+            ("icon", ' type="image/png" sizes="192x192"', "assets/favicon-192.png"),
+            ("apple-touch-icon", ' sizes="180x180"', "assets/apple-touch-icon.png"),
+        )
+    )
+    output = output.replace("</head>", icons + "</head>", 1)
+
     # Links to other websites open in a new tab.
     output = re.sub(
         r'<a (?![^>]*\btarget=)([^>]*\bhref="https?://[^"]*"[^>]*)>',
