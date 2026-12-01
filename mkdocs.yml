@@ -10,7 +10,7 @@ copyright: Independently hosted and managed by the Star Atlas DAO Council.
 theme:
   name: material
   logo: assets/logo-council.png
-  favicon: assets/logo.png
+  favicon: assets/favicon.png
   font:
     text: Inter
   palette:
