@@ -18,6 +18,7 @@ import html
 import os
 import posixpath
 import re
+from urllib.parse import urlsplit
 
 import material
 from mkdocs.structure.nav import Section
@@ -420,18 +421,31 @@ def pillars(page):
     return '<nav class="kb-pillars" aria-label="Star Atlas DAO Council">' + "".join(parts) + "</nav>\n"
 
 
+# Tab icons in the sizes browsers and phones ask for (on top of the theme's favicon-48).
+ICONS = (
+    ("icon", ' type="image/png" sizes="32x32"', "assets/favicon-32.png"),
+    ("icon", ' type="image/png" sizes="192x192"', "assets/favicon-192.png"),
+    ("apple-touch-icon", ' sizes="180x180"', "assets/apple-touch-icon.png"),
+)
+
+
+def icon_links(url_for):
+    return "".join(f'<link rel="{rel}"{extra} href="{url_for(path)}">' for rel, extra, path in ICONS)
+
+
+def on_post_template(output, template_name, config, **kwargs):
+    """The "page not found" page is built without a page, so give it the same tab icons here."""
+    if template_name != "404.html":
+        return output
+    base = urlsplit(config.get("site_url") or "/").path or "/"
+    if not base.endswith("/"):
+        base += "/"
+    return output.replace("</head>", icon_links(lambda path: base + path) + "</head>", 1)
+
+
 def on_post_page(output, page, config, **kwargs):
     """Put each section's icon next to its heading in the sidebar, and the Council logo in the footer."""
-    # Tab icons in the sizes browsers and phones ask for.
-    icons = "".join(
-        f'<link rel="{rel}"{extra} href="{art_url_raw(path, page)}">'
-        for rel, extra, path in (
-            ("icon", ' type="image/png" sizes="32x32"', "assets/favicon-32.png"),
-            ("icon", ' type="image/png" sizes="192x192"', "assets/favicon-192.png"),
-            ("apple-touch-icon", ' sizes="180x180"', "assets/apple-touch-icon.png"),
-        )
-    )
-    output = output.replace("</head>", icons + "</head>", 1)
+    output = output.replace("</head>", icon_links(lambda path: art_url_raw(path, page)) + "</head>", 1)
 
     # Links to other websites open in a new tab.
     output = re.sub(
